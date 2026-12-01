@@ -10,7 +10,7 @@ A three-way trust gate for AI-generated Python code: **APPROVED**, **REJECTED**,
 | **Analysis notebook** | [TrustGate.ipynb](TrustGate.ipynb) · [Open in Colab](https://colab.research.google.com/github/hatemphd/CSE5695_project_Hatem_Connor_Shamik/blob/main/TrustGate.ipynb) |
 | **Final report** | [final_report.md](final_report.md) |
 | **Final presentation** | [TrustGate_Final_Presentation_V3.pptx](TrustGate_Final_Presentation_V3.pptx) |
-| **Secondary presentation** (how the 4 prompts were built; Task 2 examples) | [TrustGate_Prompt_Design_MBPP_Complete.pptx](TrustGate_Prompt_Design_MBPP_Complete.pptx) |
+| **Secondary presentation** (how the 4 prompts were built; Task 2 examples) | [extra_material/TrustGate_Prompt_Design.pptx](extra_material/TrustGate_Prompt_Design.pptx) |
 
 More detail: [goal_and_approach.md](goal_and_approach.md) · [faq.md](faq.md) · [clone_and_run.md](clone_and_run.md)
 
@@ -53,7 +53,7 @@ regeneration steps: [clone_and_run.md](clone_and_run.md).
 - **Main run:** `gpt-4o-mini`, 968 MBPP problems, 4 prompt styles × 2 temperatures × 5 samples → 38,720 solutions
 
 The four prompt *templates* are fixed strings in Python (`build_prompt`); the LLM only writes code
-under those prompts. See the [secondary presentation](TrustGate_Prompt_Design_MBPP_Complete.pptx).
+under those prompts. See the [secondary presentation](extra_material/TrustGate_Prompt_Design.pptx).
 
 ---
 
@@ -64,7 +64,7 @@ under those prompts. See the [secondary presentation](TrustGate_Prompt_Design_MB
 | `TrustGate.ipynb` | Analysis notebook (Colab-ready) |
 | `final_report.md` | Course final report |
 | `TrustGate_Final_Presentation_V3.pptx` | Final slide deck |
-| `TrustGate_Prompt_Design_MBPP_Complete.pptx` | Prompt-design slide deck |
+| `extra_material/TrustGate_Prompt_Design.pptx` | Prompt-design slide deck |
 | `trust_pipeline/` | Pipeline package (`trust-*` commands) |
 | `artifacts_pilot_openai/` | Saved OpenAI run (no regen needed for the notebook) |
 | `clone_and_run.md` | Clone, local run, Colab details |
