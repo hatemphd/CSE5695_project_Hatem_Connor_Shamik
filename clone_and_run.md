@@ -5,9 +5,9 @@ Colab.
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hatemphd/CSE5695_project_Hatem_Connor_Shamik/blob/main/TrustGate.ipynb)
 
-`TrustGate.ipynb` is the analysis write-up. In Colab, upload `trust_pipeline.zip` (the library) and `artifacts_pilot_openai.zip` (the OpenAI results), then run all cells. The notebook imports the library and recomputes the tables from those results. It does not call OpenAI.
+`TrustGate.ipynb` is the analysis write-up. In Colab, with a **public** repo, open the notebook from GitHub and run all cells: the setup cell clones this repository into `/content` and loads the library and saved results. It does not call OpenAI.
 
-(Read [section 4](#4-run-the-notebook-in-google-colab). Upload the library zip and the results zip.)
+(Read [section 4](#4-run-the-notebook-in-google-colab).)
 
 ## Contents
 
@@ -146,135 +146,45 @@ Open `TrustGate.ipynb` and choose **Run > Run All Cells**.
 
 ## 4. Run the notebook in Google Colab
 
-Colab runs the notebook on a Google machine. It needs no install on your computer, but it starts
-empty: **the Colab link opens only the `.ipynb` file, not the library or results.** Upload the zips
-below (or clone the repo) before running all cells.
+Colab runs the notebook on a Google machine. The Colab link opens only the `.ipynb` file; the setup
+cell then **clones this public repository** into `/content` so `trust_pipeline/` and
+`artifacts_pilot_openai/` are available. No zip uploads and no API token.
 
 ### 4.1 Open the notebook
 
-Choose one:
-
-- **The link:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hatemphd/CSE5695_project_Hatem_Connor_Shamik/blob/main/TrustGate.ipynb)
-  This works directly if the repository is **public**. Then upload `trust_pipeline.zip` and `artifacts_pilot_openai.zip` in the Files panel, and run all cells.
-- **Private repository:** in Colab choose **File > Open notebook > GitHub**, tick **Include private
-  repos**, authorize Colab with GitHub, search for `hatemphd/CSE5695_project_Hatem_Connor_Shamik` and pick
-  `TrustGate.ipynb`. (You can also download the notebook from GitHub and use **File >
-  Upload notebook**.)
+- **Public repo:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hatemphd/CSE5695_project_Hatem_Connor_Shamik/blob/main/TrustGate.ipynb)
+  then **Runtime → Run all**.
+- **Private repo:** in Colab choose **File > Open notebook > GitHub**, tick **Include private
+  repos**, authorize Colab, and open `TrustGate.ipynb`. Cloning will need a token (see below).
 
 Colab opens a copy. Use **File > Save a copy in Drive** if you want to keep your changes.
+The default CPU runtime is enough (**Runtime > Change runtime type > CPU**).
 
-The default CPU runtime is enough; no GPU is needed (**Runtime > Change runtime type > CPU**).
+### 4.2 What the setup cell does
 
-### 4.2 Load the library and results
+On first run in Colab, if the library or results are missing, it clones:
 
-**Preferred:** upload `trust_pipeline.zip`, `artifacts_pilot_openai.zip`, and optionally `notebook_flows.zip`
-in the Files panel. The setup cell unzips them into `/content` and imports the library. No separate
-clone is required.
-
-**Alternative — clone the repository** into `/content` if you prefer the full project tree:
-
-**Option A: public repository**
-
-```python
-!git clone https://github.com/hatemphd/CSE5695_project_Hatem_Connor_Shamik.git /content/CSE5695_project_Hatem_Connor_Shamik
-%cd /content/CSE5695_project_Hatem_Connor_Shamik
-!pip install -q -e .
+```text
+https://github.com/hatemphd/CSE5695_project_Hatem_Connor_Shamik.git
+→ /content/CSE5695_project_Hatem_Connor_Shamik
 ```
 
-**Option B: private repository, with a token stored in Colab Secrets**
+Then it imports `trust_pipeline` and reads `artifacts_pilot_openai/`. That only works after those
+folders are committed on GitHub `main`.
 
-1. On GitHub: **Settings > Developer settings > Personal access tokens > Fine-grained tokens >
-   Generate new token**, give it read-only **Contents** access to `CSE5695_project_Hatem_Connor_Shamik`, and copy it.
-2. In Colab: click the **key icon** (Secrets) in the left sidebar, **Add new secret**, name it
-   `GITHUB_TOKEN`, paste the token, and switch on **Notebook access**.
-3. Run:
+**Private repository:** store a fine-grained GitHub token in Colab Secrets as `GITHUB_TOKEN`, then
+clone once manually before Run all:
 
 ```python
 from google.colab import userdata
 token = userdata.get("GITHUB_TOKEN")
 !git clone https://{token}@github.com/hatemphd/CSE5695_project_Hatem_Connor_Shamik.git /content/CSE5695_project_Hatem_Connor_Shamik
-%cd /content/CSE5695_project_Hatem_Connor_Shamik
-!git remote set-url origin https://github.com/hatemphd/CSE5695_project_Hatem_Connor_Shamik.git
-!pip install -q -e .
 ```
-
-The last `git remote` line removes the token from the saved git settings. Never paste the token
-directly into a cell: notebooks are easy to share or commit by accident.
-
-**Option C: keep everything in Google Drive (survives session resets)**
-
-```python
-from google.colab import drive
-drive.mount("/content/drive")                       # approve the Google sign-in prompt
-
-import os
-if not os.path.exists("/content/drive/MyDrive/CSE5695_project_Hatem_Connor_Shamik"):
-    !git clone https://github.com/hatemphd/CSE5695_project_Hatem_Connor_Shamik.git /content/drive/MyDrive/CSE5695_project_Hatem_Connor_Shamik
-%cd /content/drive/MyDrive/CSE5695_project_Hatem_Connor_Shamik
-!pip install -q -e .
-```
-
-For a private repository, use the token URL from option B in the `git clone` line. Instead of
-cloning, you can also upload the project folder to **My Drive** with the Drive website, named
-`CSE5695_project_Hatem_Connor_Shamik`. Anything the notebook writes (the rebuilt model, figures) then stays in Drive.
-
-**What the cell does**
-
-- `git clone ... /content/CSE5695_project_Hatem_Connor_Shamik` downloads the code and the saved OpenAI run (about 60 MB) into the
-  folder name the notebook expects.
-- `%cd` makes it the working folder. Use `%cd`, not `!cd`: `!cd` only changes folder for that one line.
-- `pip install -q -e .` installs the project and its core packages (pandas, scikit-learn, matplotlib,
-  joblib, bandit, ruff, radon). Jupyter is already part of Colab, and the OpenAI package isn't needed.
-  In Colab, use plain `pip` and call the commands directly (`!trust-train`), **not** `uv run`.
-
-Check that it worked:
-
-```python
-!ls /content/CSE5695_project_Hatem_Connor_Shamik/artifacts_pilot_openai
-```
-
-You should see `dataset.csv`, `generations.jsonl`, `metrics.json`, `figures` and the other files from
-[section 1](#1-what-the-clone-contains).
 
 ### 4.3 Run the notebook
 
-Choose **Runtime > Run all** (or run the cells one by one). The setup cell prints
-`Project: /content/CSE5695_project_Hatem_Connor_Shamik` when it finds the project.
-
-To include the section 8 demo (scoring new code), build the model once per session, in a new cell
-before section 8:
-
-```python
-!trust-train --output-dir artifacts_pilot_openai
-```
-
-or set `RETRAIN = True` in the second cell. It takes about 4 minutes on a laptop and can be slower on
-Colab's free 2-core CPU. Neither option calls OpenAI.
-
-### 4.4 Save results before the session ends
-
-Colab deletes `/content` when the runtime disconnects (after idle time or about 12 hours), unless you
-used option C. To download the outputs:
-
-```python
-!zip -qr /content/results.zip artifacts_pilot_openai/figures artifacts_pilot_openai/*.md artifacts_pilot_openai/*.json
-from google.colab import files
-files.download("/content/results.zip")
-```
-
-After a reset, run the cell from 4.2 again (option C only needs the `drive.mount` and `%cd` lines).
-
-### 4.5 Get the latest code in a running session
-
-```python
-%cd /content/CSE5695_project_Hatem_Connor_Shamik
-!git pull
-```
-
-Then **Runtime > Restart session** and run all cells again, so the updated `trust_pipeline` code is
-imported.
-
----
+Choose **Runtime > Run all**. The setup cell prints the library and results paths when the clone
+(or an existing copy) is found.
 
 ## 5. Troubleshooting
 
