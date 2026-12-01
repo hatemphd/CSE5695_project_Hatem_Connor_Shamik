@@ -60,6 +60,9 @@ htmlcov/
 slides/
 *.pptx
 *.ppt
+# Keep the course deliverable decks in git:
+!TrustGate_Final_Presentation_V3.pptx
+!TrustGate_Prompt_Design_MBPP_Complete.pptx
 
 # Microsoft Office lock / temp files (open-document owners)
 ~$*

@@ -1,11 +1,11 @@
 # Final Project Report — TrustGate  
-**SWE 5100 / Machine Learning Engineering**
+**CSE5695 / Machine Learning Engineering**
 
 **Team:** Hatem El-Sebaaly, Connor Westcott, Shamik Bera  
 
-**Version:** 1.2  
+**Version:** 1.3  
 
-TrustGate is a three-way trust gate for AI-generated Python code: **APPROVED**, **REJECTED**, or **NEEDS HUMAN REVIEW**. Labels come from executing hidden tests plus Bandit, never from an AI judge. This report follows the required SWE 5100 outline.
+TrustGate is a three-way trust gate for AI-generated Python code: **APPROVED**, **REJECTED**, or **NEEDS HUMAN REVIEW**. Labels come from executing hidden tests plus Bandit, never from an AI judge. This report follows the required course outline and is reconciled against `TrustGate.ipynb` and `artifacts_pilot_openai/metrics.json` (v1.3).
 
 ---
 
@@ -80,7 +80,7 @@ Target: ≥95% precision on automatic approvals and rejections. Cutoffs are chos
 | Experiment | Branch / owner focus | Design |
 | --- | --- | --- |
 | E0 Smoke | Shared | Pipeline end-to-end on reference solutions plus planted mutants, no LLM. Wiring check only. |
-| E1 gpt-4o-mini | `main` — Hatem | Temperatures {0.3, 1.0} × 4 prompt styles × 5 samples × **968** problems → 38,720 solutions. Random forest, isotonic calibration, real human review, grouped-CV gate. **This is the gate.** |
+| E1 gpt-4o-mini | `main` — Hatem | Temperatures {0.3, 1.0} × 4 prompt styles × 5 samples × **968** problems → 38,720 solutions (8 configs × 5 samples = 40 solutions per problem). The four prompt *templates* are fixed strings in `trust_pipeline/generation.py` (`build_prompt`); gpt-4o-mini only *answers* them with code. Random forest, isotonic calibration, real human review, grouped-CV gate. **This is the gate.** |
 | E2 Phi and Gemma | `local_llm` — Connor | Phi-4 Mini IT + Gemma 4 12B IT, temperature 0.8, standard prompt, 5 samples × 200 problems. Same label. Reported on the **198 problems shared with E1**. The reported result uses those labels. The model trained in that folder, its cutoffs, and the simulated review stay out, matching `TrustGate.ipynb` section 15. |
 | E3 Local temperatures 0.3 / 1.0 | `local_llm` — Connor | Set aside. In that folder the two temperatures have the same outcomes. |
 | E4 Review and write-up | Shamik (+ team) | Review tooling, agreement metrics, analysis, this report. |
@@ -109,9 +109,9 @@ Target: ≥95% precision on automatic approvals and rejections. Cutoffs are chos
 | gpt-4o-mini | Full grid (4 prompts × 2 temperatures) | 38,720 | **68.9%** | **10.6%** (3,102) |
 | gpt-4o-mini | Standard prompt only | 9,680 | 73.8% | 11.4% |
 
-**Discussion.** H1 holds on the full run: 10.6% of solutions that pass the visible example are still untrustworthy. Temperature 0.3 vs 1.0 moves the trustworthy rate by less than one point inside a prompt style. `signature_only` drops it from about 74% to 55%. That supports H3. Pass@1 is 68.9% and pass@5 is 73.7%. Of 968 problems, 388 are always solved and 137 are never solved, which is why every split is grouped by problem.
+**Discussion.** H1 holds on the full run: 10.6% of solutions that pass the visible example are still untrustworthy. Temperature 0.3 vs 1.0 moves the trustworthy rate by less than one point inside a prompt style. `signature_only` drops it from about **74.0%** to **55.1%** (notebook §5 table at temperature 0.3). That supports H3. Pass@1 is 68.9% and pass@5 is 73.7%. Of 968 problems, 388 are always solved and 137 are never solved, which is why every split is grouped by problem.
 
-gpt-4o-mini almost never crashes: on the standard prompt, runtime errors are 1.0% and syntax errors are 0.14%. Wrong output is 24.8%.
+On the **full 38,720-row grid**, outcomes are: pass 69.0%, wrong output 27.4%, runtime error **3.4%**, timeout 0.10%, syntax error 0.09% (notebook cell 28). On the **standard-prompt slice only** (9,680 rows), runtime errors are about **1.0%** and syntax errors about **0.1%**, with wrong output 24.8% (notebook §15 / standard-only row). Crashes are rare relative to wrong answers, but the full grid is not “almost never” a runtime error.
 
 ### 5.2 Trust model
 
@@ -125,10 +125,11 @@ The strong signals are visible-test pass (correlation about 0.78) and sibling ag
 
 ### 5.3 Decision gate
 
-| Rule | Approve / reject | Approved | Review | Approval precision | Rejection precision |
-| --- | --- | --- | --- | --- | --- |
-| Grouped CV, deployed | p ≥ **0.872** / p ≤ **0.090** | 52.5% | **26.8%** | **95.1%** | **95.8%** |
-| Pooled calibration, not deployed | p ≥ 0.789 / p ≤ 0.473 | — | 9.3% before the refit | 92.6% | — |
+| Rule | Approve / reject | Approved | Rejected | Review | Approval precision | Rejection precision |
+| --- | --- | --- | --- | --- | --- | --- |
+| Grouped CV, deployed | p ≥ **0.872** / p ≤ **0.090** | 52.5% | 20.7% | **26.8%** | **95.1%** | **95.8%** |
+| Pooled calibration, not deployed | p ≥ 0.789 / p ≤ 0.473 | 60.4% | 30.3% | 9.3% | 92.6% | 92.3% |
+| Conformal α=0.1, not deployed | (saved set prediction) | 65.7% | 27.9% | 6.4% | 90.7% | 94.0% |
 
 **Discussion.** H5 holds for the deployed rule. Cutoffs were chosen so every held-out group of calibration problems still cleared 95%, then frozen and scored on the test problems. The earlier pooled cutoff reached 92.6% approval precision and was not deployed. Split conformal prediction at α = 0.1 reached about 90.7% approval precision and was not deployed.
 
@@ -140,9 +141,9 @@ One blind reviewer, 164 rows. Raw agreement 88.4%. Cohen’s κ = **0.738**, 95%
 
 ### 5.5 Connor’s study: Phi and Gemma
 
-Connor’s `gemma_phi_0.8_artifacts` folder is a separate table: 1,000 solutions from Gemma 4 12B Instruct and 1,000 from Phi-4 Mini Instruct, temperature 0.8, standard prompt, five samples, 200 problems. The label is the same rule as E1. `TrustGate.ipynb` section 15 recomputes the comparison below from that file. The histogram gradient boosting model trained in the folder, its cutoffs, and the simulated review file stay out of this result. The 0.3 / 1.0 folder is set aside.
+**Design (matches notebook §15 markdown and experiment E2).** Connor’s `gemma_phi_0.8_deltas` folder is a separate table: Gemma 4 12B Instruct and Phi-4 Mini Instruct, temperature **0.8**, standard prompt, five samples, **200** problems (1,000 rows each). The label is the same rule as E1. The model trained in that folder, its cutoffs, and the simulated review stay out of this result. The local 0.3 / 1.0 folder is set aside.
 
-198 of the 200 problems also appear in the OpenAI set. Tasks 180 and 493 are only in the local set, so the table drops them. The OpenAI side is the standard prompt at both temperatures on those same 198 problems (1,980 rows).
+**Intended comparison table (198 shared problems).** 198 of the 200 local problems also appear in the OpenAI set; tasks only on the local side are dropped. OpenAI side = standard prompt at both temperatures on those 198 problems (1,980 rows).
 
 | Generator | Rows | Trustworthy | Visible pass | Silent failure | Runtime error | Syntax error |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -152,15 +153,17 @@ Connor’s `gemma_phi_0.8_artifacts` folder is a separate table: 1,000 solutions
 
 When the visible test passes, the solution is trustworthy 91.7% of the time for gpt-4o-mini, 91.7% for Gemma, and 90.6% for Phi. When it fails, those rates are 11.8%, 10.0%, and 4.1%. Correlation of visible pass with the label is 0.72, 0.72, and 0.84.
 
-**Discussion.** H1 still holds off gpt-4o-mini: on this shared slice, 8–9% of visible passes are untrustworthy for all three generators. The slice is easier than the full grid (standard-prompt trustworthy rate 73.8% on all 968 problems), so 78.4% here sits above the headline 68.9%. On the same problems and the same prompt, Gemma matches gpt-4o-mini and Phi is about 18 points lower.
+**Reconciliation note (notebook vs this table).** A Colab save of `TrustGate.ipynb` currently shows §15 *outputs* from a different local table: **968** shared problems, 4,840 rows per local model, trustworthy rates ~74.7% (Gemma) / ~56.9% (Phi), and row labels that say temperature 0.3. That does **not** match the §15 markdown (200 problems / temp 0.8 / 198 shared) or this report. The course GitHub clone also does **not** ship `gemma_phi_0.8_deltas/`. Until §15 is re-run from the correct zip, treat the **198-problem table above** as the written E2 result, and treat the cached Colab §15 output as stale / wrong file. Cell 51’s display labels (`1.0` in source vs `0.3` in an old output) should be aligned to **0.8** when re-run.
 
-H4 holds. Phi’s extra failures are crashes (12.2% runtime errors, plus a 0.2% timeout). Gemma’s extra failures are syntax errors (4.0%), which gpt-4o-mini does not produce on this slice. Wrong-output rates are 19.3% (gpt-4o-mini), 14.9% (Gemma), and 26.7% (Phi).
+**Discussion.** H1 still holds off gpt-4o-mini: on the 198-problem shared slice, 8–9% of visible passes are untrustworthy for all three generators. That slice is easier than the full grid (standard-prompt trustworthy rate 73.8% on all 968 problems), so 78.4% here sits above the headline 68.9%. On the same problems and the same prompt, Gemma matches gpt-4o-mini and Phi is about 18 points lower.
 
-Problem-level trustworthy rates correlate 0.55 between gpt-4o-mini and Gemma, and 0.56 between gpt-4o-mini and Phi. Difficulty is shared in part. Thirty-four problems are usually solved by gpt-4o-mini (at least 80% of its samples) and rarely solved by Phi (at most 20%).
+H4 holds on that table. Phi’s extra failures are crashes (12.2% runtime errors). Gemma’s extra failures are syntax errors (4.0%). Wrong-output rates are 19.3% (gpt-4o-mini), 14.9% (Gemma), and 26.7% (Phi).
 
-Bandit medium/high findings remove 6 OpenAI solutions that otherwise passed the hidden tests, and none of the 1,980 local solutions. This check exercises crashes and syntax errors. It leaves the security half of the label almost unused, as the full OpenAI run does (35 medium/high findings in 38,720 rows).
+Problem-level trustworthy rates correlate 0.55 between gpt-4o-mini and Gemma, and 0.56 between gpt-4o-mini and Phi. Thirty-four problems are usually solved by gpt-4o-mini (≥80% of samples) and rarely by Phi (≤20%).
 
-Hatem’s cutoffs stay on the gpt-4o-mini run: approve at p ≥ 0.872, reject at p ≤ 0.090. Connor’s table stands beside that gate. It leaves those cutoffs where they are.
+Bandit removes 6 OpenAI solutions that otherwise passed the hidden tests on that slice, and none of the local solutions. The full OpenAI run still has only 35 medium/high Bandit findings in 38,720 rows.
+
+Hatem’s cutoffs stay on the gpt-4o-mini run: approve at p ≥ 0.872, reject at p ≤ 0.090.
 
 ---
 
@@ -170,9 +173,9 @@ The close is the two tables in section 5. Each one covers what that run actually
 
 **Hatem · gpt-4o-mini.** Four prompts and two temperatures, 968 problems. The random forest and the cutoffs p ≥ 0.872 and p ≤ 0.090 come from this table. The blind review is 164 rows, κ = 0.738, one reviewer. Token confidence on this model is about 0.03. MBPP is function-level Python from 2021, so pass rates can be inflated, and Bandit medium/high findings are 35 of 38,720 rows. Most problems have about two hidden tests, so some wrong code passes. The review measures that noise.
 
-**Connor · Phi and Gemma.** Standard prompt, temperature 0.8, reported on the 198 shared problems. The same label: hidden tests and Bandit. On this slice Bandit removes none of his solutions. The 0.3 / 1.0 folder is set aside because those two temperatures have the same outcomes. His review file is simulated, so section 5.5 omits it. The shared slice is easier than Hatem’s full grid, which is why 78.4% trustworthy on these rows sits above the headline 68.9%.
+**Connor · Phi and Gemma.** Standard prompt, temperature 0.8, reported on the 198 shared problems (see §5.5 reconciliation note if a Colab run printed a 968-problem table instead). The same label: hidden tests and Bandit. His review file is simulated, so section 5.5 omits it. The shared slice is easier than Hatem’s full grid, which is why 78.4% trustworthy on these rows sits above the headline 68.9%.
 
-A later project can score both tables with one model after the model-identity columns are aligned. This report leaves the tables separate, as the notebook does.
+A later project can score both tables with one model after the model-identity columns are aligned. This report leaves the tables separate, as the notebook intends.
 
 ---
 
