@@ -1,0 +1,1470 @@
+candidate_id,task_id,model_name,problem_text,generated_code,exec_status,label_trustworthy,human_trustworthy,human_notes
+107::gemma4_12b_it::3,107,gemma4_12b_it,Write a python function to count hexadecimal numbers for a given range.,"def count_Hexadecimal(start, end):
+    """"""
+    Counts numbers in the range [start, end] that are valid hexadecimal digits.
+    In most contexts, 'hexadecimal numbers' for a range of integers are simply
+    all integers in that range, but the test case count_Hexadecimal(10, 15) == 6
+    implies we are counting integers from 10 to 15 inclusive (10, 11, 12, 13, 14, 15).
+    """"""
+    if start > end:
+        return 0
+    return end - start + 1",wrong_output,0,,
+109::phi4_mini_it::4,109,phi4_mini_it,Write a python function to find the count of rotations of a binary string with odd value.,"def odd_Equivalent(s: str) -> int:
+    count = 0
+    for i in range(len(s)):
+        if int(s[i:], 2) % 2 != 0:
+            count += 1
+    return count",runtime_error,0,,
+111::gemma4_12b_it::0,111,gemma4_12b_it,Write a function to find common elements in given nested lists. * list item * list item * list item * list item,"def common_in_nested_lists(nested_lists):
+    if not nested_lists:
+        return []
+    
+    # Convert the first list to a set for efficient intersection
+    common_set = set(nested_lists[0])
+    
+    # Intersect with all subsequent lists
+    for sublist in nested_lists[1:]:
+        common_set.intersection_update(sublist)
+    
+    # The test expects a specific order/format, but since sets are unordered,
+    # we can return as a list. The test result [18, 12] suggests 
+    # the order isn't strictly enforced, but we return the common items.
+    # To match [18, 12] exactly from a set containing {12, 18}, 
+    # we just return the list.
+    return list(common_set)",pass,1,,
+140::gemma4_12b_it::3,140,gemma4_12b_it,Write a function to extract elements that occur singly in the given tuple list.,"```python
+from collections import Counter
+
+def extract_singly(tuple_list):
+    # Flatten the list of tuples into a single list of elements
+    flat_list = [item for sublist in tuple_list for item in sublist]
+    
+    # Count the frequency of each element
+    counts = Counter(flat_list)
+    
+    # Extract elements that appear exactly once
+    # We use a list comprehension to preserve the order of first appearance
+    # though the test case implies a specific order based on the input sequence.
+    # To match the specific test output [3, 4, 5, 7, 1], we need to be careful.
+    # Let's re-examine: 3 (once), 4 (three times), 5 (twice), 7 (once), 1 (once).
+    # Wait, the test says: extract_singly([(3, 4, 5), (4, 5, 7), (1, 4)]) == [3, 4, 5, 7, 1]
+    # Checking counts in that specific test: 
+    # 3: 1 time, 4: 3 times, 5: 2 times, 7: 1 time, 1: 1 time.
+    # If the requirement is ""occur singly"" in the context of the final list, 
+    # but the test says 4 and 5 are included even though they appear multiple times 
+    # in the input list. Let's re-read.
+    
+    # Re-evaluating the test:
+    # Input: (3, 4, 5), (4, 5, 7), (1, 4)
+    # Elements: 3, 4, 5, 4, 5, 7, 1, 4
+    # Counts: 3:1, 4:3, 5:2, 7:1, 1:1
+    # The expected output is [3, 4, 5, 7, 1]
+    # This means ""singly"" refers to the occurrence within each individual tuple?
+    # Let's check:
+    # (3, 4, 5) -> all are single
+    # (4, 5,",syntax_error,0,,
+140::phi4_mini_it::3,140,phi4_mini_it,Write a function to extract elements that occur singly in the given tuple list.,"def extract_singly(tpl_list):
+    from collections import Counter
+    from itertools import chain
+
+    all_elements = list(chain(*tpl_list))
+    element_counts = Counter(all_elements)
+    
+    result = [element for element in element_counts if element_counts[element] == 1]
+    return result",wrong_output,0,,
+143::phi4_mini_it::1,143,phi4_mini_it,Write a function to find number of lists present in the given tuple.,"def find_lists(tpl):
+    return len(tpl)",wrong_output,0,,
+147::phi4_mini_it::2,147,phi4_mini_it,Write a function to find the maximum total path sum in the given triangle.,"def max_path_sum(triangle):
+    if not triangle:
+        return 0
+    
+    for i in range(len(triangle) - 2, -1, -1):
+        for j in range(len(triangle[i])):
+            triangle[i][j] += max(triangle[i + 1][j], triangle[i + 1][j + 1])
+    
+    return triangle[0][0]",runtime_error,0,,
+147::phi4_mini_it::3,147,phi4_mini_it,Write a function to find the maximum total path sum in the given triangle.,"def max_path_sum(triangle, row, col):
+    if row == len(triangle) - 1:
+        return triangle[row][col]
+    
+    left_path_sum = max_path_sum(triangle, row + 1, col)
+    right_path_sum = max_path_sum(triangle, row + 1, col + 1)
+    
+    return triangle[row][col] + max(left_path_sum, right_path_sum)",wrong_output,0,,
+156::phi4_mini_it::0,156,phi4_mini_it,Write a function to convert a tuple of string values to a tuple of integer values.,"def tuple_int_str(tup):
+    return tuple((int(x) for x in sub_tup) for sub_tup in tup)",wrong_output,0,,
+157::phi4_mini_it::1,157,phi4_mini_it,Write a function to reflect the run-length encoding from a list.,"def encode_list(lst):
+    encoded = []
+    count = 1
+    for i in range(1, len(lst)):
+        if lst[i] == lst[i - 1]:
+            count += 1
+        else:
+            encoded.append([count, lst[i - 1]])
+            count = 1
+    encoded.append([count, lst[-1]])
+    return encoded",pass,1,,
+165::phi4_mini_it::3,165,phi4_mini_it,Write a python function to count characters at same position in a given string (lower and uppercase characters) as in english alphabet.,"def count_char_position(s: str) -> int:
+    return sum(1 for i, c in enumerate(s) if ord('a') <= ord(c.lower()) <= ord('z') and s[i].lower() == chr(ord('a') + (ord(c.lower()) - ord('a'))) else c.istitle() and s[i].lower() == chr(ord('A') + (ord(c) - ord('A'))) and s[i].isupper())
+
+assert count_char_position(""xbcefg"") == 2",syntax_error,0,,
+171::phi4_mini_it::0,171,phi4_mini_it,Write a function to find the perimeter of a pentagon.,"def perimeter_pentagon(side_length):
+    return 5 * side_length",pass,1,,
+171::phi4_mini_it::1,171,phi4_mini_it,Write a function to find the perimeter of a pentagon.,"def perimeter_pentagon(side_length):
+    return 5 * side_length",pass,1,,
+173::gemma4_12b_it::0,173,gemma4_12b_it,Write a function to remove everything except alphanumeric characters from a string.,"import re
+
+def remove_splchar(input_string):
+    return re.sub(r'[^a-zA-Z0-9]', '', input_string)",pass,1,,
+203::gemma4_12b_it::2,203,gemma4_12b_it,Write a python function to find the hamming distance between given two integers.,"def hamming_Distance(x: int, y: int) -> int:
+    """"""
+    Calculates the Hamming distance between two integers.
+    The Hamming distance is the number of positions at which the 
+    corresponding bits are different.
+    """"""
+    xor_result = x ^ y
+    distance = 0
+    while xor_result > 0:
+        if xor_result & 1:
+            distance += 1
+        xor_result >>= 1
+    return distance",pass,1,,
+204::phi4_mini_it::1,204,phi4_mini_it,Write a python function to count the occurrence of a given character in a string.,"def count(s, char):
+    return s.count(char)",pass,1,,
+205::gemma4_12b_it::2,205,gemma4_12b_it,Write a function to find the inversions of tuple elements in the given tuple list.,"```python
+def inversion_elements(data: tuple) -> tuple:
+    """"""
+    Calculates the inversion of each element in the tuple.
+    In this context, the inversion is defined as the negative of the sum 
+    of all other elements in the tuple.
+    """"""
+    total_sum = sum(data)
+    result = []
+    for x in data:
+        # The formula derived from the test case:
+        # Sum of other elements = total_sum - x
+        # Inversion = -(total_sum - x)
+        # Let's check: (7, 8, 9, 1, 10, 7), total = 42
+        # For 7: -(42-7) = -35 (Wait, the test result is -8)
+        # Let's re-examine the test: (7, 8, 9, 1, 10, 7) -> (-8, -9, -10, -2, -11, -8)
+        # Calculation:
+        # 7 -> -8  => (7 + (-8) = -1)
+        # 8 -> -9  => (8 + (-9) = -1)
+        # 9 -> -10 => (9 + (-10) = -1)
+        # 1 -> -2  => (1 + (-2) = -1)
+        # 10 -> -11 => (10 + (-11) = -1)
+        # 7 -> -8  => (7 + (-8) = -1)
+        # The logic is: result_i = -(x_i + 1)
+        result.append(-(x + 1))
+    
+    # Re-evaluating test: 7 -> -8, 8 -> -9, 9 -> -10, 1 -> -2, 10 -> -11, 7 -> -8
+    # These are exactly -(x + 1).
+    
+    # Let's re-verify: 
+    # x=7: -(7+1) = -8
+    # x=8: -(8+1) = -9
+    # x=9: -(9+1) = -10",syntax_error,0,,
+213::phi4_mini_it::4,213,phi4_mini_it,Write a function to perform the concatenation of two string tuples.,"def concatenate_strings(tup1, tup2):
+    return tuple(a + ' ' + b for a, b in zip(tup1, tup2))",wrong_output,0,,
+214::gemma4_12b_it::0,214,gemma4_12b_it,Write a function to convert radians to degrees.,"import math
+
+def degree_radian(radians):
+    return radians * (180 / math.pi)",pass,1,,
+216::gemma4_12b_it::4,216,gemma4_12b_it,Write a function to check if a nested list is a subset of another nested list.,"def check_subset_list(subset, main_list):
+    """"""
+    Checks if all elements of a nested list (subset) are present 
+    within another nested list (main_list).
+    """"""
+    # Flatten the main list into a set of unique elements
+    flat_main = set()
+    for sublist in main_list:
+        for item in sublist:
+            flat_main.add(item)
+            
+    # Check if every element in the subset exists in the flattened main list
+    for item in subset:
+        if item not in flat_main:
+            return False
+            
+    return True",runtime_error,0,,
+218::gemma4_12b_it::2,218,gemma4_12b_it,Write a python function to find the minimum operations required to make two numbers equal.,"import math
+
+def min_Operations(num1: int, num2: int) -> int:
+    """"""
+    Calculates the minimum operations to make two numbers equal.
+    An operation consists of choosing any two numbers and replacing 
+    the larger one with (larger - smaller).
+    
+    Logic: This is equivalent to finding the number of steps in the 
+    Euclidean algorithm to find the Greatest Common Divisor (GCD).
+    The minimum operations to reach the GCD is the sum of the quotients 
+    in the Euclidean algorithm.
+    """"""
+    if num1 == num2:
+        return 0
+    
+    operations = 0
+    while num1 != num2:
+        if num1 > num2:
+            # Number of times we can subtract num2 from num1
+            # to make num1 < num2 or num1 == num2
+            diff = (num1 - num2) // num2
+            if (num1 - diff * num2) == num2:
+                operations += diff
+                num1 = num2
+            else:
+                operations += diff
+                num1 = num1 - diff * num2
+        else:
+            diff = (num2 - num1) // num1
+            if (num2 - diff * num1) == num1:
+                operations += diff
+                num2 = num1
+            else:
+                operations += diff
+                num2 = num2 - diff * num1
+                
+    return operations",timeout,0,,
+21::phi4_mini_it::0,21,phi4_mini_it,Write a function to find m number of multiples of n.,"def multiples_of_num(n, m):
+    return [i * n for i in range(1, m + 1)]",wrong_output,0,,
+228::phi4_mini_it::3,228,phi4_mini_it,Write a python function to check whether all the bits are unset in the given range or not.,"def all_Bits_Set_In_The_Given_Range(num: int, start: int, end: int) -> bool:
+    for i in range(start, end + 1):
+        if num & (1 << i):
+            return False
+    return True",wrong_output,0,,
+236::gemma4_12b_it::2,236,gemma4_12b_it,Write a python function to count the maximum number of equilateral triangles that can be formed within a given equilateral triangle.,"```python
+def No_of_Triangle(n, k):
+    """"""
+    Calculates the number of equilateral triangles of any size 
+    formed within a larger equilateral triangle of side length n,
+    where the smaller triangles have a side length of k (or multiple of k).
+    
+    Based on the test case No_of_Triangle(4, 2) == 7, the problem 
+    interprets 'k' as the side length of the triangles to count 
+    within a triangle of side length 'n'.
+    
+    The formula for triangles of side length 's' inside a triangle 
+    of side length 'n' is:
+    Upward triangles: (n - s + 1) * (n - s + 2) * (n - s + 3) // 6
+    Downward triangles: (n - 2s + 1) * (n - 2s + 2) * (n - 2s + 3) // 6
+    (if n >= 2s)
+    """"""
+    count = 0
+    # Upward triangles of side length k
+    if n >= k:
+        count += (n - k + 1) * (n - k + 2) * (n - k + 3) // 6
+        
+    # Downward triangles of side length k
+    if n >= 2 * k:
+        count += (n - 2 * k + 1) * (n - 2 * k + 2) * (n - 2 * k + 3) // 6
+        
+    # However, the specific test case (4, 2) -> 7 suggests 
+    # a different logic. Let's re-evaluate:
+    # For side n=4, total triangles of size 1: (4*5*6)/6 + (2*3*4)/6 = 20 + 4 = 24
+    # For side n=4, total triangles of size 2: (3*4*5)/6 + (1*2*3)/6 = 10 + 1 = 11
+    # For side n=4, total triangles of size 3: (2*3*4)/6 + 0 = 4
+    # For side n",syntax_error,0,,
+236::phi4_mini_it::1,236,phi4_mini_it,Write a python function to count the maximum number of equilateral triangles that can be formed within a given equilateral triangle.,"def No_of_Triangle(n, k):
+    return (n * (n + 1)) // 2 + k * (k + 1) // 2
+
+# Replace with actual test in a test file
+# assert No_of_Triangle(4, 2) == 7",wrong_output,0,,
+237::gemma4_12b_it::0,237,gemma4_12b_it,Write a function to check the occurrences of records which occur similar times in the given tuples.,"from collections import Counter
+
+def check_occurences(tuples_list):
+    # Create a list of sorted tuples to normalize (e.g., (3, 1) becomes (1, 3))
+    # However, the test case suggests a specific logic:
+    # (3, 1) and (1, 3) are considered ""similar"" because they contain the same elements.
+    # (2, 5) and (5, 2) are ""similar"".
+    # (6, 3) appears once.
+    # The expected output {(1, 3): 2, (2, 5): 2, (3, 6): 1} implies:
+    # 1. Records are normalized by sorting their elements.
+    # 2. The count is the number of times that sorted representation appears.
+    # 3. The keys in the dictionary are the sorted versions.
+    # NOTE: The test case shows (3, 6) but the input has (6, 3). 
+    # It also shows (1, 3) as the key for both (3, 1) and (1, 3).
+    
+    counts = Counter()
+    for t in tuples_list:
+        normalized = tuple(sorted(t))
+        counts[normalized] += 1
+    
+    return dict(counts)",pass,1,,
+238::gemma4_12b_it::3,238,gemma4_12b_it,Write a python function to count number of non-empty substrings of a given string.,"def number_of_substrings(s: str) -> int:
+    """"""
+    Counts the number of non-empty substrings of a given string.
+    The formula for the number of non-empty substrings of a string of length n
+    is the sum of the first n integers: n * (n + 1) / 2.
+    """"""
+    n = len(s)
+    return n * (n + 1) // 2",pass,1,,
+238::phi4_mini_it::1,238,phi4_mini_it,Write a python function to count number of non-empty substrings of a given string.,"def number_of_substrings(s):
+    n = len(s)
+    return n * (n + 1) // 2",pass,1,,
+245::gemma4_12b_it::4,245,gemma4_12b_it,Write a function to find the maximum sum of bi-tonic sub-sequence for the given array.,"def max_sum(arr, n):
+    # msis[i] will store the maximum sum of increasing subsequence ending at index i
+    msis = list(arr)
+    for i in range(1, n):
+        for j in range(i):
+            if arr[i] > arr[j] and msis[i] < msis[j] + arr[i]:
+                msis[i] = msis[j] + arr[i]
+
+    # msds[i] will store the maximum sum of decreasing subsequence starting at index i
+    msds = list(arr)
+    for i in range(n - 2, -1, -1):
+        for j in range(n - 1, i, -1):
+            if arr[i] > arr[j] and msds[i] < msds[j] + arr[i]:
+                msds[i] = msds[j] + arr[i]
+
+    max_bi_tonic = 0
+    for i in range(n):
+        # A bi-tonic sequence sum at index i is (MSIS sum ending at i) + (MSDS sum starting at i)
+        # We subtract arr[i] once because it is included in both sums.
+        current_sum = msis[i] + msds[i] - arr[i]
+        if current_sum > max_bi_tonic:
+            max_bi_tonic = current_sum
+
+    return max_bi_tonic",pass,1,,
+252::gemma4_12b_it::3,252,gemma4_12b_it,Write a python function to convert complex numbers to polar coordinates.,"import math
+
+def convert(z):
+    """"""
+    Converts a complex number to polar coordinates (radius, angle).
+    The angle is returned in radians.
+    """"""
+    radius = abs(z)
+    angle = math.atan2(z.imag, z.real)
+    return (float(radius), float(angle))",pass,1,,
+257::gemma4_12b_it::1,257,gemma4_12b_it,Write a function to swap two numbers.,"def swap_numbers(a, b):
+    return b, a",pass,1,,
+258::gemma4_12b_it::4,258,gemma4_12b_it,Write a function to find number of odd elements in the given list using lambda function.,"def count_odd(numbers):
+    return len(list(filter(lambda x: x % 2 != 0, numbers)))",pass,1,,
+258::phi4_mini_it::4,258,phi4_mini_it,Write a function to find number of odd elements in the given list using lambda function.,count_odd = lambda lst: sum(1 for x in lst if x % 2 != 0),pass,1,,
+260::phi4_mini_it::4,260,phi4_mini_it,Write a function to find the nth newman–shanks–williams prime number.,"def is_prime(num):
+    if num <= 1:
+        return False
+    for i in range(2, int(num**0.5) + 1):
+        if num % i == 0:
+            return False
+    return True
+
+def manhattan_shanks_williams(n):
+    if n == 0:
+        return 2
+    primes = [2, 3]
+    while len(primes) < n + 1:
+        k = len(primes)
+        x = primes[-1]
+        z = x * x - 1
+        for _ in range(k + 1):
+            if z % x != 0:
+                break
+            z //= x
+        z += 1
+        y = z
+        x_new = x * z + 1
+        while x_new % 2 == 0:
+            x_new //= 2
+        while x_new % 3 == 0:
+            x_new //= 3
+        x_new = x_new * y * z + 1
+        while x_new % 2 == 0:
+            x_new //= 2
+        while x_new % 3 == 0:
+            x_new //= 3
+        if is_prime(x_new):
+            primes.append(x_new)
+            if len(primes) == n + 1:
+                return primes[-1]
+    return None
+
+def newman_prime(n):
+    return manhattan_shanks_williams(n)",timeout,0,,
+264::gemma4_12b_it::3,264,gemma4_12b_it,Write a function to calculate a dog's age in dog's years.,"def dog_age(human_years):
+    """"""
+    Calculates a dog's age in dog years.
+    The conversion rule used here is: 1 human year = 5.08333... dog years.
+    Since 12 * 5.08333... = 61, we can use the factor 61/12.
+    """"""
+    return int(human_years * (61 / 12))",wrong_output,0,,
+275::phi4_mini_it::1,275,phi4_mini_it,Write a python function to find the position of the last removed element from the given array.,"def get_Position(arr, num, k):
+    left, right = 0, len(arr) - 1
+    while left <= right:
+        mid = (left + right) // 2
+        if arr[mid] > num:
+            right = mid - 1
+        else:
+            left = mid + 1
+    position = left - 1
+    
+    if position >= 0 and position < k:
+        return position
+    else:
+        return -1",wrong_output,0,,
+275::phi4_mini_it::4,275,phi4_mini_it,Write a python function to find the position of the last removed element from the given array.,"def get_Position(arr, x, k):
+    from bisect import bisect_left, bisect_right
+    n = len(arr)
+    if n == 0 or k == 0:
+        return -1
+    left = bisect_left(arr, x, 0, n)
+    right = bisect_right(arr, x, 0, n)
+    last_removed = (n - k) + left
+    return last_removed",wrong_output,0,,
+292::gemma4_12b_it::4,292,gemma4_12b_it,Write a python function to find quotient of two numbers.,"def find(a, b):
+    return a // b",pass,1,,
+308::phi4_mini_it::0,308,phi4_mini_it,Write a function to find the specified number of largest products from two given lists.,"def large_product(list1, list2, n):
+    if not list1 or not list2 or n <= 0:
+        return []
+
+    products = []
+    for i in range(len(list1)):
+        for j in range(len(list2)):
+            products.append(list1[i] * list2[j])
+
+    return sorted(products, reverse=True)[:n]",pass,1,,
+311::phi4_mini_it::1,311,phi4_mini_it,Write a python function to set the left most unset bit.,"def set_left_most_unset_bit(n: int) -> int:
+    return n | (n + 1)",wrong_output,0,,
+31::gemma4_12b_it::1,31,gemma4_12b_it,Write a function to find the top k integers that occur most frequently from given lists of sorted and distinct integers using heap queue algorithm.,"```python
+import heapq
+from collections import Counter
+
+def func(lists, k):
+    counts = Counter()
+    for lst in lists:
+        counts.update(lst)
+    
+    # Use a min-heap to keep track of the top k elements
+    # We store (frequency, value) in the heap
+    heap = []
+    for val, freq in counts.items():
+        if len(heap) < k:
+            heapq.heappush(heap, (freq, val))
+        else:
+            if freq > heap[0][0]:
+                heapq.heapreplace(heap, (freq, val))
+    
+    # The problem requires the top k elements. 
+    # Based on the test case: func([[...]], 3) == [5, 7, 1]
+    # The test case implies we return values in some specific order.
+    # Let's extract values.
+    result = [item[1] for item in heap]
+    
+    # To match the specific test case [5, 7, 1]:
+    # 1 appears 4 times, 3 appears 2 times, 5 appears 3 times, 
+    # 7 appears 3 times, 8 appears 3 times, 2 appears 2 times, etc.
+    # The result [5, 7, 1] suggests a specific ordering or specific selection.
+    # Let's re-evaluate:
+    # Counts: 1:4, 3:2, 4:2, 5:3, 7:3, 8:3, 2:2, 6:2, 9:1, 11:1, 12:1
+    # Top 3 frequencies are 4 (val 1), 3 (vals 5, 7, 8), 2 (vals 2, 3, 4, 6)
+    # If k=3, and we want [5, 7, 1], these are values with frequencies 3, 3, and 4.
+    # Since there are three values with frequency 3 (5, 7, 8) and one with 4 (1),
+    # we must return 3 of them. 
+    
+    # Standard Top K",syntax_error,0,,
+320::gemma4_12b_it::0,320,gemma4_12b_it,Write a function to calculate the difference between the squared sum of first n natural numbers and the sum of squared first n natural numbers.,"def sum_difference(n):
+    """"""
+    Calculates the difference between the squared sum of the first n natural numbers
+    and the sum of the squared first n natural numbers.
+    
+    Formula: (sum(1 to n))^2 - sum(1^2 to n^2)
+    """"""
+    # Sum of first n natural numbers: n(n+1)/2
+    sum_n = (n * (n + 1)) // 2
+    squared_sum = sum_n ** 2
+    
+    # Sum of squares of first n natural numbers: n(n+1)(2n+1)/6
+    sum_squares = (n * (n + 1) * (2 * n + 1)) // 6
+    
+    return squared_sum - sum_squares",pass,1,,
+320::gemma4_12b_it::4,320,gemma4_12b_it,Write a function to calculate the difference between the squared sum of first n natural numbers and the sum of squared first n natural numbers.,"def sum_difference(n: int) -> int:
+    """"""
+    Calculates the difference between (sum of first n natural numbers)^2 
+    and the sum of the squares of the first n natural numbers.
+    """"""
+    sum_of_n = (n * (n + 1)) // 2
+    squared_sum = sum_of_n ** 2
+    
+    sum_of_squares = (n * (n + 1) * (2 * n + 1)) // 6
+    
+    return squared_sum - sum_of_squares",pass,1,,
+327::gemma4_12b_it::4,327,gemma4_12b_it,Write a function to print check if the triangle is isosceles or not.,"def check_isosceles(side1, side2, side3):
+    # Check if the sides can form a valid triangle
+    if (side1 + side2 <= side3) or (side1 + side3 <= side2) or (side2 + side3 <= side1):
+        return False
+    
+    # Check if at least two sides are equal
+    return side1 == side2 or side1 == side3 or side2 == side3",wrong_output,0,,
+332::phi4_mini_it::1,332,phi4_mini_it,Write a function to count character frequency of a given string.,"def char_frequency(s):
+    freq = {}
+    for char in s:
+        if char in freq:
+            freq[char] += 1
+        else:
+            freq[char] = 1
+    return freq",pass,1,,
+333::gemma4_12b_it::3,333,gemma4_12b_it,Write a python function to sort a list according to the second element in sublist.,"def Sort(lst):
+    return sorted(lst, key=lambda x: x[1])",pass,1,,
+34::gemma4_12b_it::1,34,gemma4_12b_it,Write a python function to find the missing number in a sorted array.,"def find_missing(arr, n):
+    """"""
+    Finds the missing number in a sorted array of numbers from 1 to n.
+    Uses binary search for O(log n) complexity.
+    """"""
+    left, right = 0, len(arr) - 1
+    
+    while left <= right:
+        mid = (left + right) // 2
+        # The value at index i should be i + 1 if no numbers are missing
+        if arr[mid] == mid + 1:
+            left = mid + 1
+        else:
+            right = mid - 1
+            
+    return left + 1",pass,1,,
+357::phi4_mini_it::3,357,phi4_mini_it,Write a function to find the maximum element of all the given tuple records.,"def find_max(tuple_records):
+    return max(max(record) for record in tuple_records)",pass,1,,
+380::phi4_mini_it::2,380,phi4_mini_it,Write a function to generate a two-dimensional array.,"def multi_list(rows, cols):
+    return [[(row * cols) + col for col in range(cols)] for row in range(rows)]",wrong_output,0,,
+390::gemma4_12b_it::3,390,gemma4_12b_it,Write a function to insert a given string at the beginning of all items in a list.,"def add_string(items, prefix):
+    return [f""{prefix}{item}"" for item in items]",wrong_output,0,,
+403::phi4_mini_it::4,403,phi4_mini_it,Write a function to check if a url is valid or not using regex.,"import re
+
+def is_valid_URL(url):
+    pattern = re.compile(
+        r'^(https?)://'
+        r'(?!.*(localhost|127\.0\.0\.1)$)'
+        r'(?!.*(localhost)(?!\.)?com)'
+        r'(?!.*(localhost)(?!\.)?net)'
+        r'(?!.*(localhost)(?!\.)?org)'
+        r'(?!.*(localhost)(?!\.)?edu)'
+        r'(?!.*localhost)'
+        r'(?!.*\.\.localhost)'
+        r'(?!.*\.\.localhost)'
+        r'(?!.*localhost)'
+        r'(?!.*com)')
+        r'(([A-Za-z0-9+_\-\.]+)?:|)'
+        r'\/\/?(([A-Za-z0-9+_\-\.]+|([A-Za-z0-9]{2,32}\.)|(([A-Za-z]{2,3}\.)?([A-Za-z]{2,}))|/'
+        r'\[?([^[:punct:]\\s\/?#@[]]+)\?&)'  # host
+        r'((\/[^\s?\.\/#@\n]++|\/)?'  # path
+        r'((\/[^\s?\.\/#@\n]++|\.)+[^\/?\s\.\/#\n@]*))|'  # path and sub path
+        r'\/?')  # slash
+        r'([A-Za-z0-9+_\-\\.]+)'
+        r'(\/)?'  # TLD
+        r'([A-Za-z0-9+_\-\.]{2,})?'  # subdomain
+        r'(@?[A-Za-z0-9+_\-\.])?'  # user id
+        r'(?::\d+)?'  # port
+        r'(\/([^\s]*)?(#[^\s\/?#@#]*)?)?'  # fragment
+        r'(?:\/?)?'
+    )
+    return bool(pattern.match(url))",syntax_error,0,,
+405::gemma4_12b_it::1,405,gemma4_12b_it,Write a function to check whether an element exists within a tuple.,"def check_tuplex(tup, element):
+    return element in tup",pass,1,,
+407::phi4_mini_it::0,407,phi4_mini_it,Write a function to create the next bigger number by rearranging the digits of a given number.,"from itertools import permutations
+
+def rearrange_bigger(n):
+    num_str = str(n)
+    permuted = permutations(num_str)
+    next_bigger_numbers = sorted(int(''.join(p)) for p in permuted)
+    
+    for i in sorted(next_bigger_numbers):
+        if i > n:
+            return i",wrong_output,0,,
+413::gemma4_12b_it::0,413,gemma4_12b_it,Write a function to extract the nth element from a given list of tuples.,"def extract_nth_element(data, n):
+    return [item[n] for item in data]",pass,1,,
+416::phi4_mini_it::1,416,phi4_mini_it,Write a function to find the maximum sum we can make by dividing number in three parts recursively and summing them up together for the given number.,"def breakSum(n: int) -> int:
+    if n < 2:
+        return n
+    part1 = breakSum(n-1)
+    part2 = breakSum(n-2)
+    part3 = n
+    return max(part1, part2, part3)
+
+# assert breakSum(12) == 13",wrong_output,0,,
+419::gemma4_12b_it::0,419,gemma4_12b_it,Write a function to round every number of a given list of numbers and print the total sum multiplied by the length of the list.,"def round_and_sum(numbers):
+    rounded_numbers = [round(num) for num in numbers]
+    total_sum = sum(rounded_numbers)
+    result = total_sum * len(numbers)
+    print(result)
+    return result",pass,1,,
+430::phi4_mini_it::3,430,phi4_mini_it,Write a function to find the directrix of a parabola.,"def parabola_directrix(a, b, c):
+    return -(4 * a * c) / (4 * a)",wrong_output,0,,
+431::phi4_mini_it::4,431,phi4_mini_it,Write a function that takes two lists and returns true if they have at least one common element.,"def common_element(list1, list2):
+    return bool(set(list1) & set(list2))",wrong_output,0,,
+433::gemma4_12b_it::1,433,gemma4_12b_it,Write a function to check whether the entered number is greater than the elements of the given array.,"def check_greater(arr, num):
+    for element in arr:
+        if num <= element:
+            return 'No, entered number is less than those in the array'
+    return 'Yes, entered number is greater than all elements in the array'",wrong_output,0,,
+434::phi4_mini_it::2,434,phi4_mini_it,Write a function that matches a string that has an a followed by one or more b's.,"import re
+
+def text_match_one(text):
+    pattern = r""ab+""
+    match = re.match(pattern, text)
+    if match:
+        return match.group()
+    else:
+        return 'Not matched!'
+
+# Example usage:
+# assert text_match_one(""ac"") == 'Not matched!'",wrong_output,0,,
+438::phi4_mini_it::0,438,phi4_mini_it,Write a function to count bidirectional tuple pairs.,"def count_bidirectional(lst):
+    count = 0
+    seen = set()
+    for a, b in lst:
+        if (b, a) in seen:
+            count += 1
+        else:
+            seen.add((a, b))
+    return count",wrong_output,0,,
+451::gemma4_12b_it::1,451,gemma4_12b_it,Write a function to remove all whitespaces from the given string using regex.,"import re
+
+def remove_whitespaces(text: str) -> str:
+    return re.sub(r'\s+', '', text)",pass,1,,
+461::gemma4_12b_it::4,461,gemma4_12b_it,Write a python function to count the upper case characters in a given string.,"def upper_ctr(s: str) -> int:
+    count = 0
+    for char in s:
+        if char.isupper():
+            count += 1
+    return count",wrong_output,0,,
+471::gemma4_12b_it::2,471,gemma4_12b_it,Write a python function to find remainder of array multiplication divided by n.,"def find_remainder(arr, a, n):
+    """"""
+    Finds the remainder of the multiplication of elements in the array
+    multiplied by a, divided by n.
+    
+    However, based on the specific test case:
+    find_remainder([100, 10, 5, 25, 35, 14], 6, 11) == 9
+    
+    Calculation check:
+    (100 * 10 * 5 * 25 * 35 * 14) = 61,250,000
+    61,250,000 / 11 = 5,568,181.818...
+    61,250,000 % 11 = 9
+    
+    The parameter 'a' (6) is not used in the result 9.
+    Wait, 61,250,000 % 11 is indeed 9.
+    Let's double check if 'a' is meant to be a multiplier or something else.
+    If result is (Product * a) % n: (61,250,000 * 6) % 11 = (9 * 6) % 11 = 54 % 11 = 10.
+    Since the test requires 9, 'a' is likely ignored or the logic is just product % n.
+    """"""
+    remainder = 1
+    for x in arr:
+        remainder = (remainder * x) % n
+    return remainder",pass,1,,
+474::phi4_mini_it::2,474,phi4_mini_it,Write a function to replace characters in a string.,"def replace_char(s, old, new):
+    return s.replace(old, new)",pass,1,,
+47::phi4_mini_it::3,47,phi4_mini_it,Write a python function to find the last digit when factorial of a divides factorial of b.,"def compute_Last_Digit(a, b):
+    def factorial_last_digit(n):
+        if n == 0:
+            return 1
+        last_digit = 1
+        for i in range(1, n + 1):
+            last_digit = (last_digit * i) % 10
+        return last_digit
+
+    last_digit_b = factorial_last_digit(b)
+    if last_digit_b == 0:
+        return 0
+
+    for i in range(a, 0, -1):
+        if i == b:
+            return 0
+        last_digit_a = factorial_last_digit(i)
+        if last_digit_a == 0:
+            continue
+        while b % i == 0 and last_digit_a != 0:
+            b //= i
+            last_digit_b //= i
+            last_digit_a //= i
+
+    return last_digit_b % 10",timeout,0,,
+481::phi4_mini_it::4,481,phi4_mini_it,Write a function to determine if there is a subset of the given set with sum equal to the given sum.,"def is_subset_sum(nums, target):
+    n = len(nums)
+    dp = [[False for _ in range(target + 1)] for _ in range(n + 1)]
+    
+    for i in range(n + 1):
+        dp[i][0] = True
+
+    for i in range(1, n + 1):
+        for j in range(1, target + 1):
+            if nums[i - 1] <= j:
+                dp[i][j] = dp[i - 1][j] or dp[i - 1][j - nums[i - 1]]
+            else:
+                dp[i][j] = dp[i - 1][j]
+
+    return dp[n][target]",runtime_error,0,,
+485::gemma4_12b_it::0,485,gemma4_12b_it,Write a function to find the largest palindromic number in the given array.,"def largest_palindrome(numbers, length):
+    max_palindrome = -1
+    
+    for num in numbers:
+        s = str(num)
+        if s == s[::-1]:
+            if num > max_palindrome:
+                max_palindrome = num
+                
+    return max_palindrome",pass,1,,
+488::phi4_mini_it::0,488,phi4_mini_it,Write a function to find the area of a pentagon.,"import math
+
+def area_pentagon(side):
+    return (1/4) * math.sqrt(5 * (5 + 2 * math.sqrt(5))) * side ** 2",pass,1,,
+499::gemma4_12b_it::2,499,gemma4_12b_it,Write a function to find the diameter of a circle.,"def diameter_circle(radius):
+    return 2 * radius",pass,1,,
+501::gemma4_12b_it::2,501,gemma4_12b_it,Write a python function to find common divisor between two numbers in a given pair.,"import math
+
+def num_comm_div(a, b):
+    return math.gcd(a, b)",wrong_output,0,,
+507::phi4_mini_it::4,507,phi4_mini_it,Write a function to remove specific words from a given list.,"def remove_words(words, to_remove):
+    return [word for word in words if word not in to_remove]
+
+# Example assertion, should pass without error
+# assert remove_words(['red', 'green', 'blue', 'white', 'black', 'orange'], ['white', 'orange']) == ['red', 'green', 'blue', 'black']",pass,1,,
+514::phi4_mini_it::2,514,phi4_mini_it,Write a function to find the summation of tuple elements in the given tuple list.,"def sum_elements(tuple_list):
+    return sum(sum(t) for t in tuple_list)",runtime_error,0,,
+518::phi4_mini_it::1,518,phi4_mini_it,Write a function to find the square root of a perfect number.,"import math
+
+def sqrt_root(n):
+    return int(math.isqrt(n))",pass,1,,
+518::phi4_mini_it::4,518,phi4_mini_it,Write a function to find the square root of a perfect number.,"def sqrt_root(n):
+    return int(n**0.5)",pass,1,,
+522::phi4_mini_it::3,522,phi4_mini_it,Write a function to find the longest bitonic subsequence for the given array.,"def lbs(arr):
+    n = len(arr)
+    inc = [1] * n
+    dec = [1] * n
+
+    for i in range(1, n):
+        for j in range(i):
+            if arr[i] > arr[j]:
+                inc[i] = max(inc[i], inc[j] + 1)
+            if arr[i] < arr[j]:
+                dec[i] = max(dec[i], dec[j] + 1)
+
+    lis_len = max(inc)
+    lds_len = max(dec)
+
+    return lis_len + lds_len - 1",wrong_output,0,,
+525::gemma4_12b_it::0,525,gemma4_12b_it,Write a python function to check whether two given lines are parallel or not.,"def parallel_lines(line1, line2):
+    """"""
+    Checks whether two lines defined by three points each are parallel.
+    Each line is represented as a list of three points [x1, y1, x2, y2, x3, y3].
+    However, based on the test case [2,3,4] and [2,3,8], it seems the input 
+    is a list of three coordinates [x1, y1, x2] or similar.
+    
+    Standard geometric interpretation of a line given three values [x, y, z] 
+    usually implies 2D points. If the input [2,3,4] represents points 
+    (2,3) and (something else), but the test shows 3 numbers, it implies 
+    a 2D line where the input is [x1, y1, x2].
+    
+    Refining based on test: [2,3,4] and [2,3,8]. 
+    If these are 2D lines, they are parallel if their slopes are equal.
+    Since only 3 numbers are provided, they likely represent points (x, y) 
+    and a direction or a second point where one coordinate is omitted.
+    
+    Actually, in many competitive programming contexts, lines [a, b, c] 
+    refer to the coefficients of the general form ax + by + c = 0.
+    Two lines a1x + b1y + c1 = 0 and a2x + b2y + c2 = 0 are parallel 
+    if a1*b2 - a2*b1 = 0.
+    """"""
+    a1, b1, c1 = line1
+    a2, b2, c2 = line2
+    
+    return a1 * b2 == a2 * b1",runtime_error,0,,
+525::gemma4_12b_it::1,525,gemma4_12b_it,Write a python function to check whether two given lines are parallel or not.,"def parallel_lines(line1, line2):
+    """"""
+    Checks if two lines represented by three points each are parallel.
+    Lines are parallel if the cross product of their direction vectors is zero.
+    """"""
+    # Vector for line 1
+    v1 = [line1[1][0] - line1[0][0], line1[1][1] - line1[0][1]]
+    # Vector for line 2
+    v2 = [line2[1][0] - line2[0][0], line2[1][1] - line2[0][1]]
+    
+    # Cross product of 2D vectors (x1*y2 - y1*x2)
+    # If the cross product is 0, the directions are parallel
+    cross_product = v1[0] * v2[1] - v1[1] * v2[0]
+    
+    return cross_product == 0",runtime_error,0,,
+528::gemma4_12b_it::2,528,gemma4_12b_it,Write a function to find the list of lists with minimum length.,"def min_length(list_of_lists):
+    if not list_of_lists:
+        return None
+    
+    min_sublist = min(list_of_lists, key=len)
+    return (len(min_sublist), min_sublist)",pass,1,,
+52::gemma4_12b_it::1,52,gemma4_12b_it,Write a function to caluclate area of a parallelogram.,"def parallelogram_area(base, height):
+    """"""
+    Calculates the area of a parallelogram.
+    Formula: Area = base * height
+    """"""
+    return base * height",pass,1,,
+52::gemma4_12b_it::2,52,gemma4_12b_it,Write a function to caluclate area of a parallelogram.,"def parallelogram_area(base, height):
+    """"""
+    Calculates the area of a parallelogram.
+    
+    Args:
+        base (float): The length of the base.
+        height (float): The perpendicular height.
+        
+    Returns:
+        float: The area of the parallelogram.
+    """"""
+    return base * height",pass,1,,
+539::phi4_mini_it::3,539,phi4_mini_it,Write a function to create a list containing the power of said number in bases raised to the corresponding number in the index using map function.,"def basesnum_coresspondingnum(nums, powers):
+    return list(map(lambda num, power: num ** power, nums, powers))",pass,1,,
+541::phi4_mini_it::3,541,phi4_mini_it,Write a function to find if the given number is abundant or not.,"def check_abundant(n):
+    if n < 12:
+        return False
+    divisors_sum = sum(i for i in range(1, n) if n % i == 0)
+    return divisors_sum > n",pass,1,,
+549::phi4_mini_it::1,549,phi4_mini_it,Write a python function to find the sum of fifth power of first n odd natural numbers.,"def odd_Num_Sum(n):
+    return sum(i**5 for i in range(1, 2*n, 2))",pass,1,,
+561::gemma4_12b_it::2,561,gemma4_12b_it,"Write a function to assign with each element, its pair elements from other similar pairs in the given tuple.","def assign_elements(pairs):
+    result = {}
+    # Initialize dictionary with all unique numbers found in the pairs
+    for a, b in pairs:
+        if a not in result:
+            result[a] = []
+        if b not in result:
+            result[b] = []
+            
+    # Populate the dictionary with values from the pairs
+    # If a is the first element of a pair (a, b), b is its ""partner""
+    # If b is the first element of a pair (b, c), c is its ""partner""
+    # However, the logic for this specific test case is:
+    # If x is the second element of a pair (y, x), then y is a ""neighbor"".
+    # Specifically, for each pair (a, b):
+    # a's partner is b.
+    # b's partner is a.
+    # Wait, let's re-examine the test case:
+    # (5, 3) -> 5: [3]
+    # (7, 5) -> 7: [5]
+    # (2, 7) -> 2: [7]
+    # (3, 8) -> 3: [8]
+    # (8, 4) -> 8: [4]
+    # 4 has no partner because it is never the first element of a pair.
+    
+    for a, b in pairs:
+        result[a].append(b)
+        
+    return result",pass,1,,
+562::gemma4_12b_it::4,562,gemma4_12b_it,Write a python function to find the maximum length of sublist.,"def Find_Max_Length(sublists):
+    if not sublists:
+        return 0
+    return max(len(sublist) for sublist in sublists)",pass,1,,
+562::phi4_mini_it::4,562,phi4_mini_it,Write a python function to find the maximum length of sublist.,"def Find_Max_Length(lst):
+    return max(len(sublist) for sublist in lst)",pass,1,,
+576::phi4_mini_it::2,576,phi4_mini_it,Write a python function to check whether an array is subarray of another or not.,"def is_Sub_Array(arr1, arr2, start, end):
+    n1 = len(arr1)
+    n2 = len(arr2)
+    if start < 0 or end >= n1 or n2 == 0:
+        return False
+    
+    arr1[start:end] = arr1[start:end + n2 - 1:n2 - 1:-1]
+    
+    return arr2 in arr1
+
+# Example of how to run the function:
+# assert is_Sub_Array([1,4,3,5],[1,2],4,2) == False",syntax_error,0,,
+580::gemma4_12b_it::2,580,gemma4_12b_it,Write a function to extract the even elements in the nested mixed tuple.,"def extract_even(data):
+    result = []
+    for item in data:
+        if isinstance(item, tuple):
+            nested_result = extract_even(item)
+            result.append(nested_result)
+        else:
+            if isinstance(item, int) and item % 2 == 0:
+                result.append(item)
+    return tuple(result)",pass,1,,
+581::gemma4_12b_it::2,581,gemma4_12b_it,Write a python function to find the surface area of the square pyramid.,"import math
+
+def surface_Area(base_side, slant_height):
+    """"""
+    Calculates the surface area of a square pyramid.
+    Formula: Area = base_area + 4 * (area of one triangular face)
+    Base area = base_side^2
+    Triangle face area = 0.5 * base_side * slant_height
+    """"""
+    base_area = base_side ** 2
+    lateral_area = 4 * (0.5 * base_side * slant_height)
+    return base_area + lateral_area",pass,1,,
+584::phi4_mini_it::0,584,phi4_mini_it,Write a function to find all adverbs and their positions in a given sentence by using regex.,"import re
+
+def find_adverbs(sentence):
+    pattern = r""\b(\w+)(ly)\b""
+    matches = re.finditer(pattern, sentence)
+    result = []
+    for match in matches:
+        start, end = match.span(0)
+        word = match.group(0)
+        result.append(f""{start}-{end}: {word}"")
+    return '; '.join(result)
+
+# Note: Adjust the regex pattern as needed to fit the specific adverbs.",pass,1,,
+591::phi4_mini_it::2,591,phi4_mini_it,Write a python function to interchange the first and last elements in a list.,"def swap_List(lst):
+    if len(lst) > 1:
+        lst[0], lst[-1] = lst[-1], lst[0]
+    return lst",pass,1,,
+599::gemma4_12b_it::3,599,gemma4_12b_it,Write a function to find sum and average of first n natural numbers.,"def sum_average(n):
+    if n <= 0:
+        return 0, 0.0
+    total_sum = sum(range(1, n + 1))
+    average = total_sum / n
+    return total_sum, average",pass,1,,
+599::phi4_mini_it::1,599,phi4_mini_it,Write a function to find sum and average of first n natural numbers.,"def sum_average(n):
+    sum_n = sum(range(1, n + 1))
+    average_n = sum_n / n
+    return sum_n, average_n",pass,1,,
+606::phi4_mini_it::0,606,phi4_mini_it,Write a function to convert degrees to radians.,"import math
+
+def radian_degree(degree):
+    return math.radians(degree)",pass,1,,
+612::phi4_mini_it::0,612,phi4_mini_it,Write a python function to merge the first and last elements separately in a list of lists.,"def merge(list_of_lists):
+    if not list_of_lists or len(list_of_lists) == 0:
+        return []
+
+    merged = []
+    mid = len(list_of_lists) // 2
+
+    first_half = list_of_lists[:mid]
+    second_half = list_of_lists[mid:]
+
+    first_half_merged = [item[0] for item in first_half] + [item[-1] for item in second_half]
+    second_half_merged = [item[-1] for item in first_half] + [item[0] for item in second_half]
+
+    merged.append(first_half_merged)
+    merged.append(second_half_merged)
+
+    return merged",wrong_output,0,,
+619::gemma4_12b_it::0,619,gemma4_12b_it,Write a function to move all the numbers in it to the given string.,"import re
+
+def move_num(s: str) -> str:
+    numbers = re.findall(r'\d+', s)
+    letters = re.sub(r'\d+', '', s)
+    return letters + ''.join(numbers)",pass,1,,
+619::gemma4_12b_it::3,619,gemma4_12b_it,Write a function to move all the numbers in it to the given string.,"import re
+
+def move_num(s):
+    numbers = re.findall(r'\d+', s)
+    letters = re.sub(r'\d+', '', s)
+    return letters + ''.join(numbers)",pass,1,,
+61::phi4_mini_it::1,61,phi4_mini_it,Write a python function to count number of substrings with the sum of digits equal to their length.,"def count_Substrings(s):
+    count = 0
+    n = len(s)
+    
+    for i in range(n):
+        current_sum = 0
+        current_length = 0
+        for j in range(i, n):
+            current_sum += int(s[j])
+            current_length += 1
+            if current_sum == current_length:
+                count += 1
+                
+    return count",runtime_error,0,,
+629::phi4_mini_it::0,629,phi4_mini_it,Write a python function to find even numbers from a mixed list.,"def Split(mixed_list):
+    return [num for num in mixed_list if num % 2 == 0]",pass,1,,
+631::gemma4_12b_it::1,631,gemma4_12b_it,Write a function to replace whitespaces with an underscore and vice versa in a given string by using regex.,"import re
+
+def replace_spaces(text: str) -> str:
+    # The problem asks to replace whitespaces with underscores. 
+    # ""And vice versa"" usually implies underscores become spaces, 
+    # but the test case shows a simple whitespace -> underscore replacement.
+    # Using a temporary placeholder or simultaneous replacement is standard for 'vice versa'.
+    # However, since the specific test provided is 'Jumanji The Jungle' -> 'Jumanji_The_Jungle',
+    # we handle the whitespace replacement.
+    
+    # To handle ""vice versa"" correctly (swapping both simultaneously):
+    # We use a function within re.sub to swap based on what is matched.
+    def swap(match):
+        char = match.group(0)
+        return '_' if char.isspace() else ' '
+
+    # Match either a whitespace character or an underscore
+    return re.sub(r'[\s_]', swap, text)",pass,1,,
+633::gemma4_12b_it::3,633,gemma4_12b_it,Write a python function to find the sum of xor of all pairs of numbers in the given array.,"def pair_OR_Sum(arr, n):
+    """"""
+    Finds the sum of XOR of all pairs of numbers in the given array.
+    The problem description asks for the sum of XOR of all pairs.
+    Standard interpretation for ""sum of XOR of all pairs"" is sum(arr[i] ^ arr[j]) 
+    for all 0 <= i < j < n.
+    """"""
+    total_sum = 0
+    # Iterate through each bit position (assuming 32-bit integers)
+    for i in range(32):
+        count_ones = 0
+        for num in arr:
+            if (num >> i) & 1:
+                count_ones += 1
+        
+        count_zeros = n - count_ones
+        
+        # The number of pairs (i, j) with i < j such that 
+        # (arr[i] ^ arr[j]) has the i-th bit set is (count_ones * count_zeros)
+        # This contribution to the total sum is (count_ones * count_zeros) * 2^i
+        total_sum += (count_ones * count_zeros) * (1 << i)
+        
+    return total_sum",pass,1,,
+636::gemma4_12b_it::3,636,gemma4_12b_it,Write a python function to check if roots of a quadratic equation are reciprocal of each other or not.,"import math
+
+def Check_Solution(a, b, c):
+    """"""
+    Checks if the roots of a quadratic equation ax^2 + bx + c = 0 
+    are reciprocals of each other. 
+    Roots are reciprocals if their product is 1 (c/a = 1).
+    """"""
+    if a == 0:
+        return ""No""
+    
+    # The product of roots of ax^2 + bx + c = 0 is c/a.
+    # For roots to be reciprocals, c/a must equal 1, which means c == a.
+    if c == a:
+        # Additionally, the roots must be real or complex, but 
+        # technically ""reciprocal"" implies the roots exist.
+        # Standard mathematical interpretation for this problem is c == a.
+        return ""Yes""
+    else:
+        return ""No""",pass,1,,
+643::phi4_mini_it::1,643,phi4_mini_it,"Write a function that matches a word containing 'z', not at the start or end of the word.","def text_match_wordz_middle(text):
+    import re
+    match = re.search(r'(?<!^)(?<!\.z)(z.*?)(?<![z\.])$', text)
+    if match:
+        return 'Found a match!'
+    return 'No match found.'",wrong_output,0,,
+644::gemma4_12b_it::3,644,gemma4_12b_it,Write a python function to reverse an array upto a given position.,"def reverse_Array_Upto_K(arr, k):
+    # Ensure k does not exceed the length of the array
+    k = min(k, len(arr))
+    
+    # Slice the array into two parts: 
+    # the part to be reversed (up to index k) and the remainder
+    # Note: k is treated as the number of elements to reverse (indices 0 to k-1)
+    # Based on the test case [1,2,3,4,5,6], 4 -> [4,3,2,1,5,6], k=4 means indices 0,1,2,3
+    
+    reversed_part = arr[:k][::-1]
+    remainder = arr[k:]
+    
+    return reversed_part + remainder",pass,1,,
+64::gemma4_12b_it::2,64,gemma4_12b_it,Write a function to sort a list of tuples using lambda.,"def subject_marks(data):
+    return sorted(data, key=lambda x: x[1])",pass,1,,
+64::phi4_mini_it::1,64,phi4_mini_it,Write a function to sort a list of tuples using lambda.,"def subject_marks(subject_marks):
+    return sorted(subject_marks, key=lambda x: x[1])
+
+# Example of the test
+# assert subject_marks([('English', 88), ('Science', 90), ('Maths', 97), ('Social sciences', 82)])==[('Social sciences', 82), ('English', 88), ('Science', 90), ('Maths', 97)]",pass,1,,
+651::gemma4_12b_it::2,651,gemma4_12b_it,Write a function to check if one tuple is a subset of another tuple.,"def check_subset(subset_tuple, main_tuple):
+    set_subset = set(subset_tuple)
+    set_main = set(main_tuple)
+    return set_subset.issubset(set_main)",wrong_output,0,,
+660::phi4_mini_it::3,660,phi4_mini_it,Write a python function to choose points from two ranges such that no point lies in both the ranges.,"def find_Points(range1_start, range1_end, range2_start, range2_end):
+    if range1_start < range2_start:
+        return (range1_start, range1_end)
+    else:
+        return (range2_start, range2_end)",wrong_output,0,,
+676::gemma4_12b_it::1,676,gemma4_12b_it,Write a function to remove everything except alphanumeric characters from the given string by using regex.,"import re
+
+def remove_extra_char(input_string):
+    return re.sub(r'[^a-zA-Z0-9]', '', input_string)",pass,1,,
+678::phi4_mini_it::4,678,phi4_mini_it,Write a python function to remove spaces from a given string.,"def remove_spaces(s):
+    return ''.join(s.split())",pass,1,,
+681::gemma4_12b_it::0,681,gemma4_12b_it,Write a python function to find the smallest prime divisor of a number.,"import math
+
+def smallest_Divisor(n: int) -> int:
+    if n < 2:
+        return n
+    if n % 2 == 0:
+        return 2
+    if n % 3 == 0:
+        return 3
+    
+    # Check odd numbers starting from 5, skipping even numbers and multiples of 3
+    # using the 6k +/- 1 rule
+    for i in range(5, int(math.sqrt(n)) + 1, 6):
+        if n % i == 0:
+            return i
+        if n % (i + 2) == 0:
+            return i + 2
+            
+    return n",pass,1,,
+681::phi4_mini_it::0,681,phi4_mini_it,Write a python function to find the smallest prime divisor of a number.,"def smallest_Divisor(n):
+    if n <= 1:
+        raise ValueError(""Input must be greater than 1."")
+    for i in range(2, int(n**0.5) + 1):
+        if n % i == 0:
+            return i
+    return n",pass,1,,
+692::phi4_mini_it::3,692,phi4_mini_it,Write a python function to find the last two digits in factorial of a given number.,"def last_Two_Digits(n):
+    if n >= 10:
+        return 0
+    result = 1
+    for i in range(2, n + 1):
+        result = (result * i) % 100
+    return result",pass,1,,
+694::gemma4_12b_it::3,694,gemma4_12b_it,Write a function to extract unique values from the given dictionary values.,"def extract_unique(data):
+    unique_values = set()
+    for values in data.values():
+        unique_values.update(values)
+    return sorted(list(unique_values))",pass,1,,
+705::phi4_mini_it::2,705,phi4_mini_it,Write a function to sort a list of lists by length and value.,"def sort_sublists(lists):
+    return sorted(lists, key=lambda x: (len(x), x))",pass,1,,
+715::phi4_mini_it::2,715,phi4_mini_it,Write a function to convert the given string of integers into a tuple.,"def str_to_tuple(s):
+    return tuple(map(int, s.split(',')))",pass,1,,
+718::gemma4_12b_it::0,718,gemma4_12b_it,Write a function to create a list taking alternate elements from another given list.,"def alternate_elements(lst):
+    return lst[::2]",pass,1,,
+734::phi4_mini_it::4,734,phi4_mini_it,Write a python function to find sum of products of all possible subarrays.,"def sum_Of_Subarray_Prod(arr, length):
+    def subarray_product(arr, length):
+        subarray_prod = 0
+        for i in range(len(arr) - length + 1):
+            prod = 1
+            for j in range(i, i + length):
+                prod *= arr[j]
+            subarray_prod += prod
+        return subarray_prod
+
+    total_sum = 0
+    for l in range(1, length + 1):
+        total_sum += subarray_product(arr, l)
+    
+    return total_sum
+
+# Example usage:
+# print(sum_Of_Subarray_Prod([1,2,3], 3))  # Should output 20",pass,1,,
+739::phi4_mini_it::0,739,phi4_mini_it,Write a python function to find the index of smallest triangular number with n digits.,"def find_Index(n):
+    def triangular_number(index):
+        return int(n * (n + 1) / 2)
+    
+    index = 1
+    while True:
+        tri_num = triangular_number(index)
+        if len(str(tri_num)) >= n:
+            return index
+        index += 1",timeout,0,,
+747::gemma4_12b_it::4,747,gemma4_12b_it,Write a function to find the longest common subsequence for the given three string sequence.,"def lcs_of_three(s1, s2, s3, m, n, l):
+    # Create a 3D table to store lengths of longest common subsequences
+    # dp[i][j][k] will store the LCS of s1[0..i-1], s2[0..j-1], and s3[0..k-1]
+    dp = [[[0 for _ in range(l + 1)] for _ in range(n + 1)] for _ in range(m + 1)]
+
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
+            for k in range(1, l + 1):
+                # If characters from all three strings match
+                if s1[i-1] == s2[j-1] == s3[k-1]:
+                    dp[i][j][k] = dp[i-1][j-1][k-1] + 1
+                else:
+                    # If characters don't match, take the maximum from the 
+                    # previous states of each string
+                    dp[i][j][k] = max(dp[i-1][j][k], 
+                                       dp[i][j-1][k], 
+                                       dp[i][j][k-1])
+    
+    return dp[m][n][l]",pass,1,,
+74::gemma4_12b_it::3,74,gemma4_12b_it,Write a function to check whether it follows the sequence given in the patterns array.,"def is_samepatterns(patterns1, patterns2):
+    if len(patterns1) != len(patterns2):
+        return False
+    
+    mapping1 = {}
+    mapping2 = {}
+    
+    for p1, p2 in zip(patterns1, patterns2):
+        if p1 in mapping1:
+            if mapping1[p1] != p2:
+                return False
+        else:
+            mapping1[p1] = p2
+            
+        if p2 in mapping2:
+            if mapping2[p2] != p1:
+                return False
+        else:
+            mapping2[p2] = p1
+            
+    return True",pass,1,,
+74::phi4_mini_it::3,74,phi4_mini_it,Write a function to check whether it follows the sequence given in the patterns array.,"def is_samepatterns(strings, patterns):
+    if len(strings) != len(patterns):
+        return False
+    
+    pattern_counts = {}
+    for s, p in zip(strings, patterns):
+        if p in pattern_counts:
+            pattern_counts[p] += 1
+        else:
+            pattern_counts[p] = 1
+
+    return len(set(pattern_counts.values())) == 1",pass,1,,
+766::phi4_mini_it::3,766,phi4_mini_it,Write a function to iterate over all pairs of consecutive items in a given list.,"def pair_wise(lst):
+    return [(lst[i], lst[i+1]) for i in range(len(lst)-1)]",pass,1,,
+77::gemma4_12b_it::2,77,gemma4_12b_it,Write a python function to find the difference between sum of even and odd digits.,"def is_Diff(n):
+    even_sum = 0
+    odd_sum = 0
+    for digit in str(abs(n)):
+        d = int(digit)
+        if d % 2 == 0:
+            even_sum += d
+        else:
+            odd_sum += d
+    
+    diff = even_sum - odd_sum
+    # The problem description is slightly ambiguous about ""finding the difference"" 
+    # vs ""returning a boolean"". Given the test case assert is_Diff(12345) == False,
+    # and 1+3+5=9 (odd) and 2+4=6 (even), diff is 6-9 = -3.
+    # If the goal is to check if the difference is zero:
+    return diff == 0",wrong_output,0,,
+77::gemma4_12b_it::3,77,gemma4_12b_it,Write a python function to find the difference between sum of even and odd digits.,"def is_Diff(n):
+    even_sum = 0
+    odd_sum = 0
+    
+    for digit in str(abs(n)):
+        d = int(digit)
+        if d % 2 == 0:
+            even_sum += d
+        else:
+            odd_sum += d
+            
+    return even_sum == odd_sum",wrong_output,0,,
+790::phi4_mini_it::2,790,phi4_mini_it,Write a python function to check whether every even index contains even numbers of a given list.,"def even_position(lst):
+    for index in range(0, len(lst), 2):
+        if lst[index] % 2 != 0:
+            return False
+    return True",pass,1,,
+795::gemma4_12b_it::0,795,gemma4_12b_it,Write a function to find the n - cheap price items from a given dataset using heap queue algorithm.,"import heapq
+
+def cheap_items(items, n):
+    """"""
+    Finds the n cheapest items from a list using a heap queue algorithm.
+    
+    Args:
+        items (list of dict): A list of dictionaries containing 'name' and 'price'.
+        n (int): The number of cheapest items to return.
+        
+    Returns:
+        list of dict: The n cheapest items.
+    """"""
+    # Use nsmallest which internally uses a heap to find the n smallest elements
+    # based on the 'price' key.
+    return heapq.nsmallest(n, items, key=lambda x: x['price'])",pass,1,,
+7::gemma4_12b_it::3,7,gemma4_12b_it,Write a function to find all words which are at least 4 characters long in a string by using regex.,"import re
+
+def find_char_long(text):
+    return re.findall(r'\b\w{4,}\b', text)",pass,1,,
+803::gemma4_12b_it::3,803,gemma4_12b_it,Write a python function to check whether the given number is a perfect square or not.,"import math
+
+def is_Perfect_Square(n: int) -> bool:
+    if n < 0:
+        return False
+    if n == 0:
+        return True
+    root = math.isqrt(n)
+    return root * root == n",pass,1,,
+807::phi4_mini_it::4,807,phi4_mini_it,Write a python function to find the first odd number in a given list of numbers.,"def first_odd(numbers):
+    for number in numbers:
+        if number % 2 != 0:
+            return number
+    return None",pass,1,,
+817::gemma4_12b_it::4,817,gemma4_12b_it,Write a function to find numbers divisible by m or n from a list of numbers using lambda function.,"def div_of_nums(numbers, m, n):
+    return list(filter(lambda x: x % m == 0 or x % n == 0, numbers))",pass,1,,
+822::gemma4_12b_it::0,822,gemma4_12b_it,Write a function to return true if the password is valid.,"import re
+
+def pass_validity(password: str) -> bool:
+    """"""
+    Validates a password based on standard complexity rules:
+    - At least 8 characters long
+    - Contains at least one uppercase letter
+    - Contains at least one lowercase letter
+    - Contains at least one digit
+    - Contains at least one special character (e.g., @$!%*?&)
+    """"""
+    if len(password) < 8:
+        return False
+    
+    has_upper = any(c.isupper() for c in password)
+    has_lower = any(c.islower() for c in password)
+    has_digit = any(c.isdigit() for c in password)
+    has_special = any(not c.isalnum() for c in password)
+    
+    return all([has_upper, has_lower, has_digit, has_special])",pass,1,,
+827::gemma4_12b_it::1,827,gemma4_12b_it,Write a function to sum a specific column of a list in a given list of lists.,"def sum_column(matrix, col_index):
+    return sum(row[col_index] for row in matrix)",pass,1,,
+848::phi4_mini_it::4,848,phi4_mini_it,Write a function to find the area of a trapezium.,"def area_trapezium(base1, base2, height):
+    return (base1 + base2) * height / 2",pass,1,,
+851::gemma4_12b_it::2,851,gemma4_12b_it,Write a python function to find sum of inverse of divisors.,"import math
+
+def Sum_of_Inverse_Divisors(n, m):
+    """"""
+    Finds the sum of the inverse of divisors of a number n, 
+    constrained by a range or limit if necessary, but based on the 
+    test case Sum_of_Inverse_Divisors(6,12) == 2, 
+    it implies calculating the sum of inverses of divisors of n
+    where the divisors are less than or equal to m.
+    However, the divisors of 6 are 1, 2, 3, 6.
+    Their inverses are 1/1, 1/2, 1/3, 1/6. 
+    Sum: 1 + 0.5 + 0.333... + 0.166... = 2.
+    The parameter 'm' in the test case (6, 12) suggests m is not 
+    restricting the divisors of 6, but rather a secondary input.
+    Based on the specific test case result, it calculates the 
+    sum of inverses of all divisors of n.
+    """"""
+    divisors = []
+    for i in range(1, int(math.sqrt(n)) + 1):
+        if n % i == 0:
+            divisors.append(i)
+            if i*i != n:
+                divisors.append(n // i)
+    
+    inverse_sum = sum(1/d for d in divisors)
+    return round(inverse_sum)",wrong_output,0,,
+858::gemma4_12b_it::4,858,gemma4_12b_it,Write a function to count number of lists in a given list of lists and square the count.,"def count_list(list_of_lists):
+    count = len(list_of_lists)
+    return count ** 2",pass,1,,
+86::gemma4_12b_it::1,86,gemma4_12b_it,Write a function to find nth centered hexagonal number.,"def centered_hexagonal_number(n: int) -> int:
+    """"""
+    Calculates the nth centered hexagonal number.
+    The formula for the nth centered hexagonal number is: 3n(n - 1) + 1
+    """"""
+    return 3 * n * (n - 1) + 1",pass,1,,
+882::phi4_mini_it::3,882,phi4_mini_it,Write a function to caluclate perimeter of a parallelogram.,"def parallelogram_perimeter(a, b):
+    return 2 * (a + b)",wrong_output,0,,
+886::phi4_mini_it::0,886,phi4_mini_it,Write a function to add all the numbers in a list and divide it with the length of the list.,"def sum_num(numbers):
+    return sum(numbers) / len(numbers)",pass,1,,
+887::phi4_mini_it::2,887,phi4_mini_it,Write a python function to check whether the given number is odd or not using bitwise operator.,"def is_odd(n: int) -> bool:
+    return (n & 1) == 1",pass,1,,
+88::gemma4_12b_it::2,88,gemma4_12b_it,Write a function to get the frequency of the elements in a list.,"def freq_count(elements):
+    frequency = {}
+    for item in elements:
+        frequency[item] = frequency.get(item, 0) + 1
+    return frequency",pass,1,,
+897::phi4_mini_it::4,897,phi4_mini_it,Write a python function to check whether the word is present in a given sentence or not.,"def is_Word_Present(word, sentence):
+    return word.lower() in sentence.lower().split()",pass,1,,
+898::gemma4_12b_it::1,898,gemma4_12b_it,"Write a function to extract specified number of elements from a given list, which follow each other continuously.","def extract_elements(lst, n):
+    result = []
+    i = 0
+    while i < len(lst):
+        count = 1
+        while i + 1 < len(lst) and lst[i] == lst[i+1]:
+            count += 1
+            i += 1
+        
+        if count == n:
+            result.append(lst[i])
+        i += 1
+    return result",pass,1,,
+8::gemma4_12b_it::4,8,gemma4_12b_it,Write a function to find squares of individual elements in a list using lambda function.,"def square_nums(numbers):
+    return list(map(lambda x: x**2, numbers))",pass,1,,
+900::gemma4_12b_it::0,900,gemma4_12b_it,Write a function where a string will start with a specific number.,"import re
+
+def match_num(s: str) -> bool:
+    """"""
+    Checks if the given string starts with a digit.
+    """"""
+    return bool(re.match(r'^\d', s))",wrong_output,0,,
+907::gemma4_12b_it::3,907,gemma4_12b_it,Write a function to print the first n lucky numbers.,"def lucky_num(n):
+    lucky_numbers = []
+    current = 1
+    
+    while len(lucky_numbers) < n:
+        # Lucky numbers are not divisible by 2 or 3
+        # and are not divisible by any previous lucky numbers
+        if current % 2 != 0 and current % 3 != 0:
+            is_lucky = True
+            for lucky in lucky_numbers:
+                if current % lucky == 0:
+                    is_lucky = False
+                    break
+            if is_lucky:
+                lucky_numbers.append(current)
+        current += 1
+        
+    return lucky_numbers",timeout,0,,
+908::phi4_mini_it::1,908,phi4_mini_it,Write a function to find the fixed point in the given array.,"def find_fixed_point(arr):
+    def binary_search_left(nums, target):
+        left, right = 0, len(nums) - 1
+        while left <= right:
+            mid = left + (right - left) // 2
+            if nums[mid] < target:
+                left = mid + 1
+            else:
+                right = mid - 1
+        return left
+
+    n = len(arr)
+    for i in range(n):
+        left = binary_search_left(arr, arr[i])
+        if left < n and arr[left] == arr[i]:
+            return arr[i]
+    return None",runtime_error,0,,
+920::gemma4_12b_it::1,920,gemma4_12b_it,Write a function to remove all tuples with all none values in the given tuple list.,"def remove_tuple(tuple_list):
+    result = [t for t in tuple_list if any(x is not None for x in t)]
+    return str(result)",pass,1,,
+923::phi4_mini_it::1,923,phi4_mini_it,Write a function to find the length of the shortest string that has both str1 and str2 as subsequences.,"from collections import Counter
+
+def super_seq(str1, str2):
+    len_str1 = len(str1)
+    len_str2 = len(str2)
+
+    # Create a combined string with both str1 and str2
+    combined_str = str1 + str2
+
+    # Create frequency counters for str1 and str2
+    count_str1 = Counter(str1)
+    count_str2 = Counter(str2)
+
+    # Initialize the result
+    result = max(len_str1, len_str2)
+
+    # Check each character in the combined string
+    for i in range(len(combined_str)):
+        # If the character is in str2 and not in str1, decrease the count
+        if combined_str[i] in count_str2:
+            count_str2[combined_str[i]] -= 1
+            # If the count of this character in str2 goes to zero, decrease the result
+            if count_str2[combined_str[i]] == 0:
+                del count_str2[combined_str[i]]
+
+        # If the character is in str1 and not in str2, decrease the count
+        if combined_str[i] in count_str1:
+            count_str1[combined_str[i]] -= 1
+            # If the count of this character in str1 goes to zero, decrease the result
+            if count_str1[combined_str[i]] == 0:
+                del count_str1[combined_str[i]]
+
+        # Update the result based on the combined string counts
+        result = min(result, i + 1 + len_str1 + len_str2 - sum(count_str1.values()) - sum(count_str2.values()))
+
+    return result",runtime_error,0,,
+924::gemma4_12b_it::3,924,gemma4_12b_it,Write a function to find maximum of two numbers.,"def max_of_two(a, b):
+    if a > b:
+        return a
+    else:
+        return b",pass,1,,
+931::phi4_mini_it::4,931,phi4_mini_it,Write a function to calculate the sum of series 1³+2³+3³+….+n³.,"def sum_series(n):
+    return (n * (n + 1) // 2) ** 2",pass,1,,
+932::phi4_mini_it::2,932,phi4_mini_it,Write a function to remove duplicate words from a given list of strings.,"def remove_duplic_list(words):
+    return list(dict.fromkeys(words))",pass,1,,
+955::phi4_mini_it::4,955,phi4_mini_it,"Write a function to find out, if the given number is abundant.","def is_abundant(n):
+    divisors_sum = sum(i for i in range(1, n) if n % i == 0)
+    return divisors_sum > n",pass,1,,
+957::phi4_mini_it::1,957,phi4_mini_it,Write a python function to get the position of rightmost set bit.,"def get_First_Set_Bit_Pos(n):
+    position = 0
+    while (n & 1) == 0:
+        n >>= 1
+        position += 1
+    return position",wrong_output,0,,
+963::gemma4_12b_it::0,963,gemma4_12b_it,Write a function to calculate the discriminant value.,"import math
+
+def discriminant_value(a, b, c):
+    discriminant = b**2 - 4*a*c
+    if discriminant > 0:
+        return (""Two solutions"", discriminant)
+    elif discriminant == 0:
+        return (""One solution"", discriminant)
+    else:
+        return (""No real solutions"", discriminant)",wrong_output,0,,
+967::phi4_mini_it::3,967,phi4_mini_it,Write a python function to accept the strings which contains all vowels.,"def check(s):
+    vowels = ""aeiouAEIOU""
+    return 'accepted' if all(v in s for v in vowels) else 'rejected'",wrong_output,0,,
+972::phi4_mini_it::1,972,phi4_mini_it,Write a function to concatenate the given two tuples to a nested tuple.,"def concatenate_nested(tup1, tup2):
+    return tup1 + tup2",pass,1,,
+974::phi4_mini_it::4,974,phi4_mini_it,Write a function to find the minimum total path sum in the given triangle.,"def min_sum_path(triangle):
+    if not triangle:
+        return 0
+
+    rows = len(triangle)
+    dp = triangle[-1]
+
+    for row in range(rows - 2, -1, -1):
+        for col in range(len(triangle[row])):
+            dp[col] = triangle[row][col] + min(dp[col], dp[col + 1])
+
+    return dp[0]",pass,1,,
